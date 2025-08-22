@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pranuv R - Personal Website</title>
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom styles to ensure Inter font is applied universally */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Further prose styling for better readability within blog posts */
+        .prose {
+            line-height: 1.75;
+        }
+        .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+            margin-top: 1.5em;
+            margin-bottom: 0.75em;
+            font-weight: 700;
+            color: #1a202c; /* Darker text for headings */
+        }
+        .prose p {
+            margin-bottom: 1.25em;
+        }
+        .prose ul, .prose ol {
+            margin-bottom: 1.25em;
+            padding-left: 1.5em;
+        }
+        .prose li {
+            margin-bottom: 0.5em;
+        }
+        .prose strong {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 leading-normal tracking-normal">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center flex-wrap">
+            <!-- Site Title/Logo -->
+            <a href="#" class="text-2xl font-bold text-indigo-700 rounded-md p-2">Pranuv R</a>
+
+            <!-- Mobile Menu Button (Hamburger Icon) -->
+            <button id="menu-button" class="lg:hidden block px-3 py-2 border rounded text-indigo-700 border-indigo-400 hover:text-white hover:bg-indigo-700 focus:outline-none">
+                <svg class="fill-current h-3 w-3" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><title>Menu</title><path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"/></svg>
+            </button>
+
+            <!-- Navigation Links -->
+            <div id="nav-links" class="w-full lg:flex lg:items-center lg:w-auto hidden transition-all duration-300 ease-in-out">
+                <div class="text-sm lg:flex-grow">
+                    <a href="#home" class="block mt-4 lg:inline-block lg:mt-0 text-indigo-700 hover:text-indigo-900 mr-4 p-2 rounded-md hover:bg-gray-200 transition-colors duration-200">
+                        Home
+                    </a>
+                    <a href="#blog" class="block mt-4 lg:inline-block lg:mt-0 text-indigo-700 hover:text-indigo-900 mr-4 p-2 rounded-md hover:bg-gray-200 transition-colors duration-200">
+                        Blog
+                    </a>
+                    <a href="#portfolio" class="block mt-4 lg:inline-block lg:mt-0 text-indigo-700 hover:text-indigo-900 mr-4 p-2 rounded-md hover:bg-gray-200 transition-colors duration-200">
+                        Portfolio
+                    </a>
+                    <a href="#contact" class="block mt-4 lg:inline-block lg:mt-0 text-indigo-700 hover:text-indigo-900 p-2 rounded-md hover:bg-gray-200 transition-colors duration-200">
+                        Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Sections -->
+    <main class="container mx-auto px-4 py-8">
+
+        <!-- Home/About Section -->
+        <section id="home" class="bg-white p-8 rounded-lg shadow-lg mb-8 text-center animate-fade-in">
+            <h1 class="text-4xl font-extrabold text-indigo-800 mb-4">Hi, I'm Pranuv R! 👋</h1>
+            <p class="text-lg text-gray-700 mb-6">
+                Welcome to my personal corner of the internet. I'm passionate about data and storytelling, and here you'll find my thoughts on various topics in my blog, as well as a showcase of my data visualization projects. My goal is to transform complex datasets into clear, actionable insights through engaging dashboards and thoughtful analysis.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#blog" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-300">
+                    Read My Blog
+                </a>
+                <a href="#portfolio" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-colors duration-300">
+                    View My Portfolio
+                </a>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="bg-white p-8 rounded-lg shadow-lg mb-8 animate-fade-in-up">
+            <h2 class="text-3xl font-bold text-indigo-800 mb-6 border-b-2 border-indigo-300 pb-2">My Blog 📝</h2>
+
+            <!-- Search and Filter Controls -->
+            <div class="flex flex-col md:flex-row gap-4 mb-6">
+                <div class="relative flex-grow">
+                    <input type="text" id="blog-search-input" placeholder="Search blog posts..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-search text-gray-400"></i>
+                    </div>
+                </div>
+                <div class="relative">
+                    <select id="blog-tag-filter" class="appearance-none w-full md:w-auto pr-10 pl-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">All Categories</option>
+                        <!-- Options will be dynamically added by JS -->
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- This is where blog posts will be dynamically loaded -->
+            <div id="blog-posts-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Blog posts will be injected here by JavaScript -->
+            </div>
+             <p id="no-results-message" class="text-gray-600 text-center mt-8 hidden">No blog posts found matching your criteria.</p>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="bg-white p-8 rounded-lg shadow-lg animate-fade-in-up">
+            <h2 class="text-3xl font-bold text-indigo-800 mb-6 border-b-2 border-indigo-300 pb-2">My Power BI Portfolio 📊</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Portfolio Item 1 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/667eea/ffffff?text=Sales+Analytics" alt="Power BI Sales Analytics Dashboard" class="w-full h-auto rounded-md mb-4">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Global Sales Performance Dashboard</h3>
+                    <p class="text-gray-700 mb-4">
+                        An interactive Power BI dashboard designed to provide a comprehensive overview of sales performance across different regions and product categories. It features dynamic filters for time periods and product lines, enabling users to drill down into key metrics like revenue, profit margins, and sales growth.
+                    </p>
+                    <a href="#" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg text-sm transition-colors duration-300">
+                        View Dashboard
+                    </a>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/a78bfa/ffffff?text=Marketing+ROI" alt="Power BI Marketing ROI Dashboard" class="w-full h-auto rounded-md mb-4">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Digital Marketing Campaign ROI Analysis</h3>
+                    <p class="text-gray-700 mb-4">
+                        This dashboard focuses on analyzing the effectiveness and return on investment (ROI) of various digital marketing campaigns. It includes metrics such as cost per acquisition, conversion rates, and campaign profitability, allowing for quick identification of top-performing channels.
+                    </p>
+                    <a href="#" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg text-sm transition-colors duration-300">
+                        View Dashboard
+                    </a>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <img src="https://placehold.co/400x250/8b5cf6/ffffff?text=Customer+Insights" alt="Power BI Customer Insights Dashboard" class="w-full h-auto rounded-md mb-4">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Customer Demographics & Behavior Insights</h3>
+                    <p class="text-gray-700 mb-4">
+                        A detailed Power BI dashboard providing insights into customer demographics, purchasing behavior, and segmentation. This project helps businesses understand their customer base better, identify loyal customers, and tailor marketing strategies more effectively.
+                    </p>
+                    <a href="#" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg text-sm transition-colors duration-300">
+                        View Dashboard
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="bg-white p-8 rounded-lg shadow-lg mb-8 animate-fade-in-up">
+            <h2 class="text-3xl font-bold text-indigo-800 mb-6 border-b-2 border-indigo-300 pb-2">Get in Touch ✉️</h2>
+            <p class="text-lg text-gray-700 mb-6">
+                Have a question, a project idea, or just want to say hello? Feel free to reach out using the form below!
+            </p>
+            <!-- Formspree Integration: Replace 'mqalrpwj' with your actual Formspree form ID -->
+            <form action="https://formspree.io/f/mqalrpwj" method="POST" class="max-w-xl mx-auto">
+                <div class="mb-4">
+                    <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Name:</label>
+                    <input type="text" id="name" name="name" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Your Name" required>
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
+                    <input type="email" id="email" name="email" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="your.email@example.com" required>
+                </div>
+                <div class="mb-4">
+                    <label for="subject" class="block text-gray-700 text-sm font-bold mb-2">Subject:</label>
+                    <input type="text" id="subject" name="subject" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Regarding a project, collaboration, etc.">
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block text-gray-700 text-sm font-bold mb-2">Message:</label>
+                    <textarea id="message" name="message" rows="6" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Your message..." required></textarea>
+                </div>
+                <div class="flex justify-center">
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-75">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 text-center mt-8 rounded-t-lg shadow-inner">
+        <p>&copy; 2025 Pranuv R. All rights reserved.</p>
+        <div class="flex justify-center space-x-4 mt-2">
+            <!-- Social Media Links -->
+            <a href="https://www.linkedin.com/in/pranuv-ramasamy/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-1">
+                <i class="fab fa-linkedin"></i> <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/PranuvR?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-1">
+                <i class="fab fa-github"></i> <span>GitHub</span>
+            </a>
+            <a href="https://x.com/pranuv_r?s=21" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-1">
+                <i class="fab fa-twitter"></i> <span>Twitter</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle functionality
+        const menuButton = document.getElementById('menu-button');
+        const navLinks = document.getElementById('nav-links');
+
+        menuButton.addEventListener('click', () => {
+            navLinks.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!navLinks.classList.contains('hidden') && window.innerWidth < 1024) {
+                    navLinks.classList.add('hidden');
+                }
+            });
+        });
+
+        // Add simple fade-in animations
+        const fadeInElements = document.querySelectorAll('.animate-fade-in');
+        const fadeInUpElements = document.querySelectorAll('.animate-fade-in-up');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeInElements.forEach(el => {
+            el.classList.add('opacity-0', 'transition-all', 'duration-700', 'ease-out');
+            observer.observe(el);
+        });
+
+        fadeInUpElements.forEach(el => {
+            el.classList.add('opacity-0', '-translate-y-4', 'transition-all', 'duration-700', 'ease-out');
+            observer.observe(el);
+        });
+
+
+        // --- Simple Client-Side Blog CMS ---
+
+        // Array to store blog post data
+        const blogPosts = [
+            {
+                id: 'data-storytelling',
+                title: 'The Art of Data Storytelling: Making Data Resonate',
+                date: 'August 22, 2025',
+                summary: 'Data without a story is just numbers. In this post, I explore how to craft compelling narratives from data, using visualizations and clear language to drive home key insights and influence decisions. Learn the techniques to transform raw data into a memorable and impactful story.',
+                imageUrl: 'https://placehold.co/400x250/cbd5e0/4a5568?text=Data+Story',
+                tags: ['data-storytelling', 'analytics', 'visualization'],
+                content: `
+                    <p class="mb-4">In today's data-rich world, simply presenting numbers and charts isn't enough. To truly make an impact, you need to tell a compelling story with your data. Data storytelling is the art of translating data insights into a narrative that can be easily understood and acted upon by your audience.</p>
+                    <p class="mb-4">This involves several key steps:</p>
+                    <ul class="list-disc list-inside mb-4 pl-4">
+                        <li class="mb-2"><strong>Know Your Audience:</strong> Understand who you're speaking to and what they care about. This will dictate your focus and the level of detail you provide.</li>
+                        <li class="mb-2"><strong>Find the Narrative:</strong> Don't just present data; find the "so what?" What's the core message or insight you want to convey?</li>
+                        <li class="mb-2"><strong>Use Engaging Visualizations:</strong> Charts and graphs are powerful, but they should be clear, concise, and support your story, not just display data.</li>
+                        <li class="mb-2"><strong>Simplify and Clarify:</strong> Remove jargon and unnecessary complexity. Use plain language to explain your findings.</li>
+                        <li class="mb-2"><strong>Call to Action:</strong> What do you want your audience to do after hearing your story? Make it clear and actionable.</li>
+                    </ul>
+                    <p class="mb-4">By mastering data storytelling, you can transform complex information into actionable insights that drive real change.</p>
+                `
+            },
+            {
+                id: 'power-bi-essentials',
+                title: 'Power BI Essentials: A Beginner\'s Guide to Data Visualization',
+                date: 'August 15, 2025',
+                summary: 'If you\'re new to Power BI, this guide is for you! I cover the fundamental concepts, from connecting to data sources and creating your first visuals to building interactive dashboards. Get ready to unlock the power of your data with this essential walkthrough.',
+                imageUrl: 'https://placehold.co/400x250/a78bfa/ffffff?text=Power+BI',
+                tags: ['power-bi', 'visualization', 'beginners'],
+                content: `
+                    <p class="mb-4">Microsoft Power BI is an incredibly powerful tool for data visualization and business intelligence. If you're just starting, it can seem a bit overwhelming, but with a few core concepts, you'll be building impressive dashboards in no time.</p>
+                    <p class="mb-4">Here's a basic roadmap for beginners:</p>
+                    <ol class="list-decimal list-inside mb-4 pl-4">
+                        <li class="mb-2"><strong>Connect to Data:</strong> Power BI can connect to hundreds of data sources, from Excel files and databases to cloud services. Start with something simple like an Excel sheet.</li>
+                        <li class="mb-2"><strong>Transform Data (Power Query):</strong> This is where you clean and reshape your data to make it suitable for analysis. Remove duplicates, change data types, and merge tables.</li>
+                        <li class="mb-2"><strong>Build Your Data Model:</strong> Create relationships between your tables. This is crucial for accurate filtering and calculations across your data.</li>
+                        <li class="mb-2"><strong>Create Visuals:</strong> Drag and drop fields onto your canvas to create various charts, graphs, and tables. Experiment with different visual types to best represent your data.</li>
+                        <li class="mb-2"><strong>Design Your Dashboard:</strong> Arrange your visuals logically, add titles, and use themes to create an aesthetically pleasing and easy-to-understand dashboard.</li>
+                    </ol>
+                    <p class="mb-4">Practice is key! Start with a small dataset and gradually build up your skills. Power BI's intuitive interface makes it accessible for anyone looking to get started with data visualization.</p>
+                `
+            },
+            {
+                id: 'demystifying-dax',
+                title: 'Demystifying DAX: Essential Functions for Power BI',
+                date: 'August 08, 2025',
+                summary: 'DAX (Data Analysis Expressions) can seem daunting, but it\'s crucial for advanced Power BI reports. This post breaks down some of the most useful DAX functions with practical examples, helping you write more powerful calculations and create richer data models.',
+                imageUrl: 'https://placehold.co/400x250/8b5cf6/ffffff?text=DAX+Functions',
+                tags: ['power-bi', 'dax', 'advanced-analytics'],
+                content: `
+                    <p class="mb-4">DAX, or Data Analysis Expressions, is the formula language used in Power BI (and Power Pivot, SSAS Tabular). It's what allows you to create custom calculations, measures, and computed columns, going far beyond what simple aggregations can do. While it has a steep learning curve, mastering essential DAX functions is vital for creating robust and dynamic Power BI reports.</p>
+                    <p class="mb-4">Some fundamental DAX functions to get you started include:</p>
+                    <ul class="list-disc list-inside mb-4 pl-4">
+                        <li class="mb-2"><strong>SUM/AVERAGE/COUNT/MAX/MIN:</strong> Basic aggregation functions.</li>
+                        <li class="mb-2"><strong>CALCULATE:</strong> One of the most powerful functions, allowing you to change the context of calculations.</li>
+                        <li class="mb-2"><strong>ALL/ALLEXCEPT:</strong> Functions to modify filter context within CALCULATE.</li>
+                        <li class="mb-2"><strong>FILTER:</strong> Filters a table or expression to a subset of rows.</li>
+                        <li class="mb-2"><strong>RELATED/RELATEDTABLE:</strong> Used to access data from related tables.</li>
+                        <li class="mb-2"><strong>TIME INTELLIGENCE FUNCTIONS:</strong> Functions like \`TOTALYTD\`, \`DATEADD\`, \`SAMEPERIODLASTYEAR\` for time-based comparisons.</li>
+                    </ul>
+                    <p class="mb-4">Understanding how filter context works is paramount to writing effective DAX. Start by experimenting with \`CALCULATE\` and gradually explore more complex functions as your needs grow. There are many great resources online to help you along the way!</p>
+                `
+            }
+        ];
+
+        const blogPostsContainer = document.getElementById('blog-posts-container');
+        const blogSearchInput = document.getElementById('blog-search-input');
+        const blogTagFilter = document.getElementById('blog-tag-filter');
+        const noResultsMessage = document.getElementById('no-results-message');
+
+        // Function to populate the tag filter dropdown
+        function populateTagFilter() {
+            const allTags = new Set();
+            blogPosts.forEach(post => {
+                post.tags.forEach(tag => allTags.add(tag));
+            });
+
+            const sortedTags = Array.from(allTags).sort();
+
+            sortedTags.forEach(tag => {
+                const option = document.createElement('option');
+                option.value = tag;
+                option.textContent = tag.replace(/-/g, ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '); // Capitalize and remove hyphens
+                blogTagFilter.appendChild(option);
+            });
+        }
+
+        // Function to render the list of blog posts based on search and filter
+        function renderBlogList(searchTerm = '', filterTag = 'all') {
+            blogPostsContainer.innerHTML = ''; // Clear previous content
+            blogPostsContainer.classList.add('grid', 'md:grid-cols-2', 'lg:grid-cols-3', 'gap-6'); // Ensure grid layout for list
+            noResultsMessage.classList.add('hidden'); // Hide no results message by default
+
+            let filteredPosts = blogPosts;
+
+            // Apply search term filter
+            if (searchTerm) {
+                const lowerCaseSearchTerm = searchTerm.toLowerCase();
+                filteredPosts = filteredPosts.filter(post =>
+                    post.title.toLowerCase().includes(lowerCaseSearchTerm) ||
+                    post.summary.toLowerCase().includes(lowerCaseSearchTerm) ||
+                    post.content.toLowerCase().includes(lowerCaseSearchTerm) ||
+                    post.tags.some(tag => tag.toLowerCase().includes(lowerCaseSearchTerm))
+                );
+            }
+
+            // Apply tag filter
+            if (filterTag !== 'all') {
+                filteredPosts = filteredPosts.filter(post => post.tags.includes(filterTag));
+            }
+
+            if (filteredPosts.length === 0) {
+                noResultsMessage.classList.remove('hidden');
+                return;
+            }
+
+            filteredPosts.forEach(post => {
+                const article = document.createElement('article');
+                article.id = `blog-post-${post.id}-summary`; // Unique ID for summary
+                article.className = 'bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 transform hover:scale-105 animate-fade-in-up';
+                article.innerHTML = `
+                    <img src="${post.imageUrl}" alt="${post.title}" class="w-full h-48 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">${post.title}</h3>
+                    <p class="text-gray-600 text-sm mb-3">Published on: ${post.date}</p>
+                    <p class="text-gray-700 mb-4">${post.summary}</p>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        ${post.tags.map(tag => `<span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded-full">${tag.replace(/-/g, ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}</span>`).join('')}
+                    </div>
+                    <button data-post-id="${post.id}" class="read-more-btn text-indigo-500 hover:text-indigo-700 font-medium cursor-pointer">Read More &rarr;</button>
+                `;
+                blogPostsContainer.appendChild(article);
+            });
+
+            // Add event listeners for "Read More" buttons
+            document.querySelectorAll('.read-more-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const postId = this.dataset.postId;
+                    renderSingleBlogPost(postId);
+                });
+            });
+        }
+
+        // Function to render a single blog post
+        function renderSingleBlogPost(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            if (!post) {
+                blogPostsContainer.innerHTML = '<p class="text-red-600">Blog post not found.</p>';
+                return;
+            }
+
+            blogPostsContainer.innerHTML = ''; // Clear previous content
+            blogPostsContainer.classList.remove('grid', 'md:grid-cols-2', 'lg:grid-cols-3', 'gap-6'); // Remove grid layout for single post
+            noResultsMessage.classList.add('hidden'); // Hide no results message
+
+            const singlePostDiv = document.createElement('div');
+            singlePostDiv.id = `blog-post-${post.id}-full`; // Unique ID for full post
+            singlePostDiv.className = 'bg-white p-8 rounded-lg shadow-lg animate-fade-in-up'; // Changed background to white for full post
+
+            singlePostDiv.innerHTML = `
+                <button id="back-to-blog-btn" class="mb-6 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg text-sm transition-colors duration-300">
+                    &larr; Back to all posts
+                </button>
+                <img src="${post.imageUrl}" alt="${post.title}" class="w-full h-64 object-cover rounded-lg mb-6">
+                <h3 class="text-3xl font-bold text-indigo-800 mb-4">${post.title}</h3>
+                <p class="text-gray-600 text-md mb-6">Published on: ${post.date}</p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    ${post.tags.map(tag => `<span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded-full">${tag.replace(/-/g, ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}</span>`).join('')}
+                </div>
+                <div class="prose max-w-none text-gray-700">
+                    ${post.content}
+                </div>
+            `;
+            blogPostsContainer.appendChild(singlePostDiv);
+
+            // Add event listener for "Back to all posts" button
+            document.getElementById('back-to-blog-btn').addEventListener('click', renderBlogList);
+        }
+
+        // --- End Simple Client-Side Blog CMS ---
+
+
+        window.onload = function() {
+            // Initial render of blog posts when the page loads
+            populateTagFilter();
+            renderBlogList();
+
+            // Event listener for search input
+            blogSearchInput.addEventListener('input', () => {
+                renderBlogList(blogSearchInput.value, blogTagFilter.value);
+            });
+
+            // Event listener for tag filter dropdown
+            blogTagFilter.addEventListener('change', () => {
+                renderBlogList(blogSearchInput.value, blogTagFilter.value);
+            });
+        };
+    </script>
+</body>
+</html>
